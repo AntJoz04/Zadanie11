@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using WebApplication6.Data;
+using WebApplication6.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +14,7 @@ builder.Services.AddDbContext<DbfirstContext>(options =>
 {
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
 });
+builder.Services.AddScoped<IDbService, DbService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
